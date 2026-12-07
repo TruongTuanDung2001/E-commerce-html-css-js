@@ -13,6 +13,8 @@ async function loadHeader() {
 
         document.querySelector("#header").innerHTML = html;
 
+        //
+        initHeader();
     } catch (error) {
         console.error("Error loading header:", error);
     }
@@ -20,6 +22,32 @@ async function loadHeader() {
 
 loadHeader();
 
+function initHeader() {
+    const menuToggle = document.querySelector(".header__menu-toggle");
+    const headerNav = document.querySelector(".header__nav");
+
+    if (!menuToggle || !headerNav) return;
+
+    menuToggle.addEventListener("click", () => {
+        headerNav.classList.toggle("active");
+
+        const icon = menuToggle.querySelector("i");
+
+        icon.classList.toggle("fa-bars");
+        icon.classList.toggle("fa-xmark");
+    });
+
+    // Đóng menu khi click link
+    headerNav.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            headerNav.classList.remove("active");
+
+            const icon = menuToggle.querySelector("i");
+            icon.classList.remove("fa-xmark");
+            icon.classList.add("fa-bars");
+        });
+    });
+}
 // load footer
 async function loadFooter() {
     try {
@@ -195,26 +223,26 @@ contactForm.addEventListener("submit", function (e) {
 // get data products api
 async function initProducts() {
     const products = await getProducts();
-    
+
     console.log(products);
-    
+
     const productSections = document.querySelectorAll(".product-section");
 
     productSections.forEach(section => {
         const track = section.querySelector(".product-track");
-        
-        if(!track) return;
+
+        if (!track) return;
 
         // lấy cate của section để so sanh
         const category = section.dataset.category;
         console.log(category);
-        
+
         // lọc sản phẩm
         const filterProducts = products.filter(p => {
             return p.category === category;
         });
         console.log(filterProducts);
-        
+
         track.innerHTML = "";
 
         filterProducts.forEach(p => {
@@ -247,3 +275,5 @@ async function initProducts() {
 }
 
 initProducts();
+
+
