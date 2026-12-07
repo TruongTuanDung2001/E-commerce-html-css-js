@@ -121,3 +121,36 @@ ul, li, a {
     color: #e67e22;
     padding-left: 26px;
 }
+
+
+/* design cart and profile user */
+.header .header__action .header__cart{
+
+}
+
+.header .header__action .header__cart a{
+    position: relative;
+}
+
+.header .header__action .header__cart a span{
+    position: absolute;
+    top: -16px;
+    right: -10px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.header .header__action .header__cart a i:hover + span{
+    color: #e67e22;
+    transition: all .3s;
+}
+
+/* user */
+.header .header__action .header__profile a i:hover + span{
+    color: #e67e22;
+}
+
+.header .header__action .header__profile a span{
+    font-size: 18px;
+    font-weight: 500;
+}
