@@ -255,13 +255,55 @@ async function initAuth(){
 
 // 
 function login(){
-    const loginEmail = document.getElementById("loginEmail");
-
-    const loginPassword = document.getElementById("loginPassword");
-
+    
     loginForm.addEventListener("submit", function(e){
         e.preventDefault();
-        console.log(allUser);
+
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    
+        const password = document.getElementById("loginPassword").value.trim();
+
+        const message = document.querySelector("#registerMessage");
+        //
+        const user = allUser.find(u =>
+            u.email === email &&
+            u.password === password
+        );
+
+        if(!user){
+            alert("Email or password incorrect");
+            return;
+        }
+
+        // làm phân remember me
+
+        const currentUser = {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            role: user.role,
+            avatar: user.avatar
+        };
+
+        const rememberMe = document.querySelector("#rememberMe");
+        
+        const storage = rememberMe ? localStorage : sessionStorage;
+
+        // lam moi
+        localStorage.removeItem("currentUser");
+        sessionStorage.removeItem("currentUser");
+
+        storage.setItem("currentUser", JSON.stringify(currentUser));
+
+        showMessage(message, "Login successful !", "success");
+
+        setTimeout(() => {
+            if(user.role === "admin"){
+                window.location.href = "../pages/admin/dashboard.html"
+            }else{
+                window.location.href = "../index.html";
+            }
+        }, 700);
         
         
     })
