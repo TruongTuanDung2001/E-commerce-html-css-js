@@ -154,3 +154,189 @@ ul, li, a {
     font-size: 18px;
     font-weight: 500;
 }
+
+
+/* ================================
+   RESPONSIVE HEADER
+================================ */
+
+/* Tablet: 1024px */
+@media screen and (max-width: 1024px) {
+    .header {
+        height: 75px;
+    }
+
+    .header__container {
+        padding: 0 30px;
+    }
+
+    .header__nav .list-item {
+        gap: 20px;
+    }
+
+    .header__nav .list-item .item > a {
+        font-size: 14px;
+    }
+
+    .header__action {
+        gap: 18px;
+    }
+
+    .header__action i {
+        font-size: 18px;
+    }
+
+    .header__logo img {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* Small tablet: 768px */
+@media screen and (max-width: 768px) {
+    .header {
+        height: 70px;
+    }
+
+    .header__container {
+        padding: 0 20px;
+    }
+
+    /* Ẩn menu navigation */
+    .header__nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all .3s ease;
+    }
+
+    /* Khi menu được mở */
+    .header__nav.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .header__nav .list-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 20px;
+    }
+
+    .header__nav .list-item .item {
+        width: 100%;
+        border-bottom: 1px solid #eee;
+    }
+
+    .header__nav .list-item .item > a {
+        padding: 15px 10px;
+        font-size: 15px;
+    }
+
+    /* Dropdown */
+    .nav__dropdown-product {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0;
+        display: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .header__nav .list-item .item:hover .nav__dropdown-product {
+        display: block;
+    }
+
+    .nav__dropdown-product li {
+        padding: 12px 25px;
+    }
+
+    .header__action {
+        gap: 20px;
+    }
+
+    .header__action i {
+        font-size: 19px;
+    }
+
+    .header .header__action .header__cart a span,
+    .header .header__action .header__profile a span {
+        font-size: 14px;
+    }
+}
+
+/* Mobile: 480px */
+@media screen and (max-width: 480px) {
+    .header {
+        height: 65px;
+    }
+
+    .header__container {
+        padding: 0 15px;
+    }
+
+    .header__logo img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .header__action {
+        gap: 15px;
+    }
+
+    .header__action i {
+        font-size: 17px;
+    }
+
+    .header .header__action .header__cart a span {
+        font-size: 12px;
+        top: -12px;
+        right: -8px;
+    }
+
+    .header .header__action .header__profile a span {
+        display: none;
+    }
+}
+
+/* Extra small mobile: 360px */
+@media screen and (max-width: 360px) {
+    .header__container {
+        padding: 0 10px;
+    }
+
+    .header__action {
+        gap: 12px;
+    }
+
+    .header__action i {
+        font-size: 16px;
+    }
+}
+
+/*  */
+
+/* Hamburger */
+.header__menu-toggle {
+    display: none;
+    font-size: 23px;
+    color: #333;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+    .header__menu-toggle {
+        display: block;
+    }
+}
