@@ -90,7 +90,8 @@ function login(){
             name: user.name,
             email: user.email,
             role: user.role,
-            avatar: user.avatar
+            avatar: user.avatar,
+            cart: user.cart,
         };
 
         const rememberMe = document.querySelector("#rememberMe");

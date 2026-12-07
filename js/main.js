@@ -15,6 +15,9 @@ async function loadHeader() {
 
         //
         initHeader();
+
+        //
+        getDataUserHeader();
     } catch (error) {
         console.error("Error loading header:", error);
     }
@@ -22,6 +25,7 @@ async function loadHeader() {
 
 loadHeader();
 
+// show/hidden content nav header when user click button menu toggle
 function initHeader() {
     const menuToggle = document.querySelector(".header__menu-toggle");
     const headerNav = document.querySelector(".header__nav");
@@ -48,6 +52,37 @@ function initHeader() {
         });
     });
 }
+
+// get data current user in header
+function getDataUserHeader(){
+    const profileName = document.querySelector(".profile-name");
+    const cartQuantity = document.querySelector(".cart-quantity");
+    
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    console.log("current user: ", currentUser);
+
+    if(!currentUser) {
+        console.log("No Data User");
+        return;
+    }
+
+    // Hiển thị tên user
+    if (profileName) {
+        profileName.textContent = currentUser.name;
+    }
+
+    // Hiển thị số lượng sản phẩm trong cart
+    if (cartQuantity) {
+        // reduce để tính tổng hết luôn
+        const totalQuantity = currentUser.cart.reduce(
+            (total, item) => total + item.quantity,
+            0
+        );
+
+        cartQuantity.textContent = totalQuantity;
+    }
+}
+
 // load footer
 async function loadFooter() {
     try {
