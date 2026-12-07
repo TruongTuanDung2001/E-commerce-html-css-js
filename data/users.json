@@ -23,7 +23,29 @@
           "quantity": 2
         }
       ],
-      "wishlist": [39]
+      "wishlist": [
+        39
+      ]
+    },
+    {
+      "name": "truongtuandung",
+      "email": "truongtuandung2001@gmail.com",
+      "password": "dung123",
+      "role": "user",
+      "avatar": "",
+      "cart": [],
+      "wishlist": [],
+      "id": 3
+    },
+    {
+      "name": "truongtuandung",
+      "email": "truongtuandung@gmail.com",
+      "password": "dung222",
+      "role": "user",
+      "avatar": "",
+      "cart": [],
+      "wishlist": [],
+      "id": 4
     }
   ]
 }

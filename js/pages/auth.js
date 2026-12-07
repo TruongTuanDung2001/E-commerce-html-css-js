@@ -1,5 +1,5 @@
 import {getUsers} from "../services/userService.js";
-// const USER_API = "http://localhost:3001/users";
+const USER_API = "http://localhost:3001/users";
 
 let allUser = [];
 
@@ -53,207 +53,16 @@ function showMessage(element, message, type) {
     element.className = `form-message ${type}`;
 }
 
-// LOGIN
-// loginForm.addEventListener("submit", async (e) => {
-//     e.preventDefault();
-
-//     const email = document.querySelector("#loginEmail")
-//         .value.trim().toLowerCase();
-
-//     const password = document.querySelector("#loginPassword").value;
-
-//     const message = document.querySelector("#loginMessage");
-
-//     try {
-//         const response = await fetch(
-//             `${USER_API}?email=${encodeURIComponent(email)}`
-//         );
-
-//         if (!response.ok) {
-//             throw new Error("Cannot connect to Users API");
-//         }
-
-//         const users = await response.json();
-
-//         const user = users.find(item =>
-//             item.password === password
-//         );
-
-//         if (!user) {
-//             showMessage(
-//                 message,
-//                 "Email or password is incorrect!",
-//                 "error"
-//             );
-//             return;
-//         }
-
-//         if (user.status === "inactive") {
-//             showMessage(
-//                 message,
-//                 "Your account has been disabled.",
-//                 "error"
-//             );
-//             return;
-//         }
-
-//         // Không lưu password vào trình duyệt
-//         const currentUser = {
-//             id: user.id,
-//             name: user.name,
-//             email: user.email,
-//             role: user.role,
-//             avatar: user.avatar
-//         };
-
-//         const rememberMe =
-//             document.querySelector("#rememberMe").checked;
-
-//         const storage = rememberMe ? localStorage : sessionStorage;
-
-//         // Xóa session cũ trước khi lưu phiên mới
-//         localStorage.removeItem("currentUser");
-//         sessionStorage.removeItem("currentUser");
-
-//         storage.setItem(
-//             "currentUser",
-//             JSON.stringify(currentUser)
-//         );
-
-//         showMessage(message, "Login successful!", "success");
-
-//         setTimeout(() => {
-//             if (user.role === "admin") {
-//                 window.location.href = "../pages/admin/dashboard.html";
-//             } else {
-//                 window.location.href = "../index.html";
-//             }
-//         }, 700);
-
-//     } catch (error) {
-//         console.error(error);
-
-//         showMessage(
-//             message,
-//             "Unable to connect to the server!",
-//             "error"
-//         );
-//     }
-// });
-
-// REGISTER
-// registerForm.addEventListener("submit", async (e) => {
-//     e.preventDefault();
-
-//     const name = document.querySelector("#registerName")
-//         .value.trim();
-
-//     const email = document.querySelector("#registerEmail")
-//         .value.trim().toLowerCase();
-
-//     const password = document.querySelector("#registerPassword").value;
-
-//     const confirmPassword =
-//         document.querySelector("#confirmPassword").value;
-
-//     const message = document.querySelector("#registerMessage");
-
-//     if (password.length < 6) {
-//         showMessage(
-//             message,
-//             "Password must contain at least 6 characters.",
-//             "error"
-//         );
-//         return;
-//     }
-
-//     if (password !== confirmPassword) {
-//         showMessage(
-//             message,
-//             "Passwords do not match!",
-//             "error"
-//         );
-//         return;
-//     }
-
-//     try {
-//         // Kiểm tra email đã tồn tại chưa
-//         const checkResponse = await fetch(
-//             `${USER_API}?email=${encodeURIComponent(email)}`
-//         );
-
-//         if (!checkResponse.ok) {
-//             throw new Error("Cannot check email");
-//         }
-
-//         const existingUsers = await checkResponse.json();
-
-//         if (existingUsers.length > 0) {
-//             showMessage(
-//                 message,
-//                 "This email is already registered!",
-//                 "error"
-//             );
-//             return;
-//         }
-
-//         // Tạo User mới
-//         const newUser = {
-//             name,
-//             email,
-//             password,
-//             role: "user",
-//             avatar: "",
-//             cart: [],
-//             wishlist: []
-//         };
-
-//         const response = await fetch(USER_API, {
-//             method: "POST",
-//             headers: {
-//                 "Content-Type": "application/json"
-//             },
-//             body: JSON.stringify(newUser)
-//         });
-
-//         if (!response.ok) {
-//             throw new Error("Registration failed");
-//         }
-
-//         showMessage(
-//             message,
-//             "Registration successful! Please login.",
-//             "success"
-//         );
-
-//         registerForm.reset();
-
-//         setTimeout(() => {
-//             showLoginBtn.click();
-
-//             document.querySelector("#loginEmail").value = email;
-//         }, 1000);
-
-//     } catch (error) {
-//         console.error(error);
-
-//         showMessage(
-//             message,
-//             "Unable to register. Please try again.",
-//             "error"
-//         );
-//     }
-// });
-
 initAuth();
 //init auth
 async function initAuth(){
     allUser = await getUsers();
 
     login();
+    register();
 }
 
-// 
+//Login  
 function login(){
     
     loginForm.addEventListener("submit", function(e){
@@ -276,7 +85,6 @@ function login(){
         }
 
         // làm phân remember me
-
         const currentUser = {
             id: user.id,
             name: user.name,
@@ -305,6 +113,85 @@ function login(){
             }
         }, 700);
         
-        
     })
 }
+
+//Register
+function register(){
+    registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+    
+        // lay du lieu register
+        const name = document.querySelector("#registerName").value.trim();
+    
+        const email = document.querySelector("#registerEmail").value.trim().toLowerCase();
+    
+        const password = document.querySelector("#registerPassword").value;
+    
+        const confirmPassword = document.querySelector("#confirmPassword").value;
+    
+        const message = document.querySelector("#registerMessage");
+    
+        // kiem tra password
+        if(password.length < 6){
+            showMessage(message, "Password must contain ai least 6 characters", "error");
+            return;
+        }
+    
+        if(password != confirmPassword){
+            showMessage(message, "Passwords do not match !", "error");
+            return;
+        }
+    
+        //
+        try {
+            //kiem tra user
+            const user = allUser.find(u =>
+                email === u.email
+            )
+    
+            if(user){
+                showMessage(message, "This email is already registered!", "error");
+                return;
+            }
+    
+            //them user moi
+            const newUser = {
+                name,
+                email,
+                password,
+                role: "user",
+                avatar: "",
+                cart: [],
+                wishlist: []
+            };
+    
+            const response = await fetch(USER_API, {
+                method: "POST", 
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(newUser)
+            });
+    
+            if(!response.ok){
+                alert("No register");
+                throw new Error("Registration failes");
+            }
+    
+            showMessage(message, "Registration successful! Please login.", "success");
+    
+            registerForm.reset();
+    
+            setTimeout(() => {
+                // showLoginBtn.click();
+                document.querySelector("#loginEmail").value = email;
+            }, 1000);
+    
+        } catch (error) {
+            console.log("Error register");
+            showMessage(message, "Unable to reigister. Please try again.", "error");
+        }
+    });
+}
+
