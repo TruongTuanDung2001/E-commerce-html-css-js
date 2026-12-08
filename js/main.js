@@ -18,6 +18,10 @@ async function loadHeader() {
 
         //
         getDataUserHeader();
+
+        //
+        statusLogin();
+
     } catch (error) {
         console.error("Error loading header:", error);
     }
@@ -82,6 +86,34 @@ function getDataUserHeader(){
         cartQuantity.textContent = totalQuantity;
     }
 }
+
+// status login
+function statusLogin(){
+    let status = document.querySelector("#login-status");
+    let headerLogin = document.querySelector(".header__login");
+    const currentUser = localStorage.getItem("currentUser");
+
+    // currentUser ? status == "Logout" : status == "Login";
+
+    console.log(currentUser);
+    console.log(status);
+    
+    if(currentUser){
+        status.textContent = "Logout";
+    }
+    else{
+        status.textContent = "Login";
+    }
+
+    // click
+    status.addEventListener("click", function () {
+        localStorage.removeItem("currentUser");
+        console.log("gjnkfdkg");
+        
+    });
+}
+
+
 
 // load footer
 async function loadFooter() {
@@ -310,5 +342,6 @@ async function initProducts() {
 }
 
 initProducts();
+
 
 
