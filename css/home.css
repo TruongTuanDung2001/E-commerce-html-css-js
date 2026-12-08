@@ -3,6 +3,35 @@
   margin: 150px auto;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+/* Tránh section bị header fixed che mất */
+/* section {
+    scroll-margin-top: 10px;
+} */
+
+#home {
+    scroll-margin-top: 100px;
+}
+
+#best-selling {
+    scroll-margin-top: 120px;
+}
+
+#trending {
+    scroll-margin-top: 120px;
+}
+
+#sale {
+    scroll-margin-top: 120px;
+}
+
+
+#contact {
+    scroll-margin-top: 10px;
+}
 
 /* HOME */
 .home {
